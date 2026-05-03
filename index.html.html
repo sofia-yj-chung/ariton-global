@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ariton Global</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:wght@300;400;500&family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --ink: #0D0F0E; --ink-mid: #3A3D3B; --ink-light: #7A7D7B;
+    --sand: #F5F2ED; --sand-mid: #EAE5DC;
+    --gold: #B8945A; --gold-light: #D4B07A;
+    --white: #FAFAF8;
+    --serif: 'Cormorant Garamond', Georgia, serif;
+    --sans: 'DM Sans', 'Noto Sans KR', system-ui, sans-serif;
+    --kr: 'Noto Sans KR', system-ui, sans-serif;
+  }
+  html { scroll-behavior: smooth; }
+  body { font-family: var(--sans); background: var(--white); color: var(--ink); font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+
+  /* NAV */
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; padding: 0 60px; height: 72px; background: rgba(250,250,248,0.92); backdrop-filter: blur(12px); border-bottom: 0.5px solid rgba(13,15,14,0.1); }
+  .nav-logo { font-family: var(--serif); font-size: 20px; font-weight: 400; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink); text-decoration: none; }
+  .nav-logo span { color: var(--gold); font-weight: 300; }
+  .nav-links { display: flex; align-items: center; gap: 36px; list-style: none; }
+  .nav-links a { font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-mid); text-decoration: none; font-weight: 400; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--ink); }
+  .nav-cta { font-size: 12px !important; letter-spacing: 0.08em !important; text-transform: uppercase !important; background: var(--ink) !important; color: var(--white) !important; padding: 10px 22px !important; text-decoration: none !important; font-weight: 500 !important; transition: background 0.2s !important; }
+  .nav-cta:hover { background: var(--gold) !important; }
+
+  /* LANG TOGGLE */
+  .lang-toggle { display: flex; align-items: center; gap: 0; border: 0.5px solid rgba(13,15,14,0.2); overflow: hidden; flex-shrink: 0; }
+  .lang-btn { font-size: 11px; letter-spacing: 0.08em; padding: 6px 12px; cursor: pointer; background: transparent; border: none; color: var(--ink-light); font-family: var(--sans); font-weight: 400; transition: background 0.15s, color 0.15s; }
+  .lang-btn.active { background: var(--ink); color: var(--white); }
+  .lang-btn:hover:not(.active) { background: var(--sand); color: var(--ink); }
+
+  /* HERO */
+  .hero { min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr; padding-top: 72px; }
+  .hero-left { background: var(--ink); padding: 100px 60px 80px; display: flex; flex-direction: column; justify-content: center; position: relative; overflow: hidden; }
+  .hero-left::before { content: ''; position: absolute; top: -120px; right: -120px; width: 400px; height: 400px; border: 0.5px solid rgba(184,148,90,0.2); border-radius: 50%; }
+  .hero-left::after { content: ''; position: absolute; bottom: 80px; left: -60px; width: 220px; height: 220px; border: 0.5px solid rgba(184,148,90,0.12); border-radius: 50%; }
+  .hero-eyebrow { font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 32px; font-weight: 400; }
+  .hero-h1 { font-family: var(--serif); font-size: clamp(44px, 5vw, 68px); font-weight: 300; line-height: 1.08; color: var(--white); margin-bottom: 32px; }
+  .hero-h1 em { font-style: italic; color: var(--gold-light); }
+  .hero-sub { font-size: 15px; line-height: 1.7; color: rgba(250,250,248,0.6); max-width: 420px; margin-bottom: 52px; font-weight: 300; }
+  .hero-cta-group { display: flex; align-items: center; gap: 24px; }
+  .btn-primary { display: inline-block; background: var(--gold); color: var(--ink); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 500; padding: 14px 32px; text-decoration: none; transition: background 0.2s; }
+  .btn-primary:hover { background: var(--gold-light); }
+  .btn-ghost { display: inline-block; color: rgba(250,250,248,0.6); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 400; text-decoration: none; border-bottom: 0.5px solid rgba(250,250,248,0.3); padding-bottom: 2px; transition: color 0.2s, border-color 0.2s; }
+  .btn-ghost:hover { color: var(--white); border-color: var(--white); }
+  .hero-right { background: var(--sand); padding: 100px 60px 80px; display: flex; flex-direction: column; justify-content: center; }
+  .hero-stat-label { font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink-light); margin-bottom: 48px; }
+  .hero-stats { display: flex; flex-direction: column; gap: 32px; }
+  .hero-stat { display: grid; grid-template-columns: 80px 1fr; gap: 20px; align-items: start; padding-bottom: 32px; border-bottom: 0.5px solid rgba(13,15,14,0.1); }
+  .hero-stat:last-child { border-bottom: none; padding-bottom: 0; }
+  .stat-num { font-family: var(--serif); font-size: 48px; font-weight: 300; line-height: 1; color: var(--gold); }
+  .stat-text strong { display: block; font-size: 14px; font-weight: 500; color: var(--ink); margin-bottom: 4px; letter-spacing: 0.01em; }
+  .stat-text p { font-size: 13px; color: var(--ink-light); line-height: 1.5; font-weight: 300; }
+
+  /* SECTION BASE */
+  section { padding: 100px 60px; }
+  .section-label { font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 16px; font-weight: 400; }
+  .section-h2 { font-family: var(--serif); font-size: clamp(36px, 4vw, 52px); font-weight: 300; line-height: 1.1; color: var(--ink); margin-bottom: 20px; }
+  .section-h2 em { font-style: italic; color: var(--gold); }
+  .section-body { font-size: 15px; line-height: 1.8; color: var(--ink-mid); max-width: 560px; font-weight: 300; }
+
+  /* WHY US */
+  .whyus { background: var(--sand); padding: 100px 60px; }
+  .whyus-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: start; }
+  .whyus-card { background: var(--white); border: 0.5px solid rgba(13,15,14,0.1); padding: 40px 36px; }
+  .whyus-founder { display: flex; flex-direction: column; gap: 0; }
+  .whyus-card-header { display: flex; align-items: center; gap: 16px; margin-bottom: 24px; padding-bottom: 24px; border-bottom: 0.5px solid rgba(13,15,14,0.08); }
+  .founder-avatar { width: 52px; height: 52px; border-radius: 50%; background: var(--ink); color: var(--gold); display: flex; align-items: center; justify-content: center; font-family: var(--serif); font-size: 16px; font-weight: 400; letter-spacing: 0.05em; flex-shrink: 0; }
+  .whyus-name { font-family: var(--serif); font-size: 22px; font-weight: 400; color: var(--ink); line-height: 1.1; }
+  .whyus-title { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); margin-top: 4px; }
+  .whyus-bio { font-size: 13px; color: var(--ink-mid); line-height: 1.75; font-weight: 300; }
+  .whyus-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; padding-top: 24px; border-top: 0.5px solid rgba(13,15,14,0.08); }
+  .whyus-tag { font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); border: 0.5px solid rgba(184,148,90,0.4); padding: 5px 12px; }
+  .whyus-right { display: flex; flex-direction: column; gap: 28px; }
+  .whyus-company { display: flex; flex-direction: column; gap: 0; }
+  .whyus-co-label { font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 10px; }
+  .whyus-co-title { font-family: var(--serif); font-size: 24px; font-weight: 300; color: var(--ink); line-height: 1.2; margin-bottom: 20px; padding-bottom: 20px; border-bottom: 0.5px solid rgba(13,15,14,0.08); }
+  .whyus-pillars { margin-top: 24px; display: flex; flex-direction: column; gap: 0; }
+  .whyus-pillar { padding: 16px 0; border-top: 0.5px solid rgba(13,15,14,0.08); display: grid; grid-template-columns: 160px 1fr; gap: 16px; align-items: start; }
+  .whyus-pillar-name { font-size: 12px; font-weight: 500; color: var(--ink); letter-spacing: 0.01em; padding-top: 1px; }
+  .whyus-pillar-desc { font-size: 12px; color: var(--ink-light); line-height: 1.6; font-weight: 300; }
+
+  /* APPROACH */
+  .approach { background: var(--white); display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
+  .approach-item { padding: 28px 0; border-bottom: 0.5px solid rgba(13,15,14,0.1); display: grid; grid-template-columns: 32px 1fr; gap: 20px; align-items: start; }
+  .approach-item:first-child { border-top: 0.5px solid rgba(13,15,14,0.1); }
+  .approach-num { font-family: var(--serif); font-size: 13px; color: var(--gold); padding-top: 2px; }
+  .approach-title { font-size: 14px; font-weight: 500; color: var(--ink); margin-bottom: 6px; letter-spacing: 0.01em; }
+  .approach-desc { font-size: 13px; color: var(--ink-light); line-height: 1.6; font-weight: 300; }
+
+  /* SERVICES */
+  .services { background: var(--sand); padding: 100px 60px; }
+  .services-header { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; margin-bottom: 64px; align-items: end; }
+  .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: rgba(13,15,14,0.1); }
+  .service-card { background: var(--sand); padding: 40px 32px; transition: background 0.2s; }
+  .service-card:hover { background: var(--white); }
+  .service-icon { width: 36px; height: 36px; border: 0.5px solid var(--gold); display: flex; align-items: center; justify-content: center; margin-bottom: 24px; }
+  .service-icon svg { width: 16px; height: 16px; stroke: var(--gold); fill: none; stroke-width: 1.5; }
+  .service-title { font-family: var(--serif); font-size: 22px; font-weight: 400; color: var(--ink); margin-bottom: 12px; line-height: 1.2; }
+  .service-desc { font-size: 13px; color: var(--ink-light); line-height: 1.7; font-weight: 300; }
+  .service-tag { display: inline-block; margin-top: 20px; font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold); border: 0.5px solid var(--gold-light); padding: 4px 10px; }
+
+  /* THESIS STRIP */
+  .thesis-strip { background: var(--ink); padding: 80px 60px; display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+  .thesis-strip .section-h2 { color: var(--white); max-width: 420px; }
+  .thesis-strip .section-body { color: rgba(250,250,248,0.55); }
+  .thesis-right { display: flex; flex-direction: column; gap: 24px; }
+  .thesis-point { display: flex; gap: 16px; align-items: start; }
+  .thesis-dot { width: 4px; height: 4px; background: var(--gold); border-radius: 50%; flex-shrink: 0; margin-top: 8px; }
+  .thesis-text { font-size: 14px; color: rgba(250,250,248,0.65); line-height: 1.6; font-weight: 300; }
+  .thesis-text strong { color: var(--white); font-weight: 400; }
+
+  /* GEOGRAPHY */
+  .geography { background: var(--white); padding: 100px 60px; }
+  .geo-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; margin-top: 64px; }
+  .geo-card { border-top: 2px solid var(--sand-mid); padding-top: 24px; transition: border-color 0.2s; }
+  .geo-card:hover { border-color: var(--gold); }
+  .geo-country { font-family: var(--serif); font-size: 28px; font-weight: 300; color: var(--ink); margin-bottom: 8px; }
+  .geo-role { font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold); margin-bottom: 12px; }
+  .geo-desc { font-size: 13px; color: var(--ink-light); line-height: 1.6; font-weight: 300; }
+
+  /* CTA */
+  .cta-section { background: var(--sand); padding: 120px 60px; text-align: center; display: flex; flex-direction: column; align-items: center; }
+  .cta-section .section-label { text-align: center; }
+  .cta-section .section-h2 { font-size: clamp(40px, 5vw, 64px); max-width: 640px; margin: 0 auto 24px; }
+  .cta-section .section-body { max-width: 480px; margin: 0 auto 52px; text-align: center; }
+  .cta-note { margin-top: 16px; font-size: 12px; color: var(--ink-light); }
+
+  /* FOOTER */
+  footer { background: var(--ink); padding: 60px; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 60px; align-items: start; }
+  .footer-logo { font-family: var(--serif); font-size: 18px; font-weight: 400; letter-spacing: 0.12em; text-transform: uppercase; color: var(--white); }
+  .footer-logo span { color: var(--gold); }
+  .footer-tagline { font-size: 12px; color: rgba(250,250,248,0.4); margin-top: 12px; font-weight: 300; line-height: 1.6; }
+  .footer-col-title { font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 16px; }
+  .footer-links { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .footer-links a { font-size: 13px; color: rgba(250,250,248,0.5); text-decoration: none; transition: color 0.2s; font-weight: 300; }
+  .footer-links a:hover { color: var(--white); }
+  .footer-bottom { background: var(--ink); border-top: 0.5px solid rgba(250,250,248,0.08); padding: 20px 60px; display: flex; justify-content: space-between; align-items: center; }
+  .footer-copy { font-size: 11px; color: rgba(250,250,248,0.3); }
+  .footer-locations { font-size: 11px; color: rgba(250,250,248,0.3); letter-spacing: 0.05em; }
+
+  /* Korean lang adjustments */
+  body.lang-kr .hero-h1 { font-family: var(--kr); font-size: clamp(32px, 4vw, 52px); font-weight: 300; line-height: 1.3; }
+  body.lang-kr .section-h2 { font-family: var(--kr); font-size: clamp(28px, 3.5vw, 42px); font-weight: 300; line-height: 1.3; }
+  body.lang-kr .whyus-co-title { font-family: var(--kr); font-size: 20px; }
+  body.lang-kr .whyus-name { font-family: var(--kr); }
+  body.lang-kr .service-title { font-family: var(--kr); font-size: 18px; }
+  body.lang-kr .geo-country { font-family: var(--kr); }
+  body.lang-kr { font-family: var(--kr); }
+
+  /* REVEAL */
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* MOBILE */
+  @media (max-width: 900px) {
+    nav { padding: 0 16px; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-left, .hero-right { padding: 60px 24px; }
+    .approach { grid-template-columns: 1fr; padding: 60px 24px; gap: 40px; }
+    .services { padding: 60px 24px; }
+    .services-header { grid-template-columns: 1fr; gap: 24px; }
+    .services-grid { grid-template-columns: 1fr; }
+    .thesis-strip { grid-template-columns: 1fr; padding: 60px 24px; }
+    .geography { padding: 60px 24px; }
+    .geo-grid { grid-template-columns: 1fr 1fr; }
+    .cta-section { padding: 80px 24px; }
+    footer { grid-template-columns: 1fr; padding: 40px 24px; gap: 32px; }
+    .footer-bottom { padding: 16px 24px; flex-direction: column; gap: 4px; }
+    section { padding: 60px 24px; }
+    .whyus { padding: 60px 24px; }
+    .whyus-grid { grid-template-columns: 1fr; }
+    .whyus-pillar { grid-template-columns: 1fr; gap: 4px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="nav-logo">Ariton<span>&nbsp;Global</span></a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#about" data-i18n="nav.about"></a></li>
+    <li><a href="#services" data-i18n="nav.services"></a></li>
+    <li><a href="#approach" data-i18n="nav.approach"></a></li>
+    <li><a href="#geography" data-i18n="nav.markets"></a></li>
+    <li><a href="https://calendly.com/sofia-ceo-ariton-edu/sofia" target="_blank" class="nav-cta" data-i18n="nav.cta"></a></li>
+  </ul>
+  <div class="lang-toggle">
+    <button class="lang-btn active" id="btnEn" onclick="setLang('en')">EN</button>
+    <button class="lang-btn" id="btnKr" onclick="setLang('kr')">한국어</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-left">
+    <p class="hero-eyebrow" data-i18n="hero.eyebrow"></p>
+    <h1 class="hero-h1" data-i18n="hero.h1"></h1>
+    <p class="hero-sub" data-i18n="hero.sub"></p>
+    <div class="hero-cta-group">
+      <a href="https://calendly.com/sofia-ceo-ariton-edu/sofia" target="_blank" class="btn-primary" data-i18n="nav.cta"></a>
+      <a href="#services" class="btn-ghost" data-i18n="hero.ghost"></a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <p class="hero-stat-label" data-i18n="hero.statLabel"></p>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="stat-num">1st</div>
+        <div class="stat-text"><strong data-i18n="hero.s1t"></strong><p data-i18n="hero.s1d"></p></div>
+      </div>
+      <div class="hero-stat">
+        <div class="stat-num">3×</div>
+        <div class="stat-text"><strong data-i18n="hero.s2t"></strong><p data-i18n="hero.s2d"></p></div>
+      </div>
+      <div class="hero-stat">
+        <div class="stat-num">SG</div>
+        <div class="stat-text"><strong data-i18n="hero.s3t"></strong><p data-i18n="hero.s3d"></p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="whyus" id="about">
+  <div class="reveal">
+    <p class="section-label" data-i18n="why.label"></p>
+    <h2 class="section-h2" data-i18n="why.h2"></h2>
+    <p class="section-body" style="margin-bottom:64px;" data-i18n="why.sub"></p>
+  </div>
+  <div class="whyus-grid reveal">
+    <div class="whyus-card whyus-founder">
+      <div class="whyus-card-header">
+        <div class="founder-avatar">SC</div>
+        <div>
+          <p class="whyus-name">Sofia Chung</p>
+          <p class="whyus-title" data-i18n="why.founderTitle"></p>
+        </div>
+      </div>
+      <p class="whyus-bio" data-i18n="why.bio1"></p>
+      <p class="whyus-bio" style="margin-top:14px;" data-i18n="why.bio2"></p>
+      <div class="whyus-tags">
+        <span class="whyus-tag" data-i18n="why.tag1"></span>
+        <span class="whyus-tag" data-i18n="why.tag2"></span>
+        <span class="whyus-tag" data-i18n="why.tag3"></span>
+        <span class="whyus-tag" data-i18n="why.tag4"></span>
+      </div>
+    </div>
+    <div class="whyus-right">
+      <div class="whyus-card whyus-company">
+        <p class="whyus-co-label" data-i18n="why.coLabel"></p>
+        <h3 class="whyus-co-title" data-i18n="why.coTitle"></h3>
+        <p class="whyus-bio" data-i18n="why.coBio1"></p>
+        <p class="whyus-bio" style="margin-top:12px;" data-i18n="why.coBio2"></p>
+        <div class="whyus-pillars">
+          <div class="whyus-pillar">
+            <p class="whyus-pillar-name">Ariton Consulting</p>
+            <p class="whyus-pillar-desc" data-i18n="why.p1"></p>
+          </div>
+          <div class="whyus-pillar">
+            <p class="whyus-pillar-name">Ariton EDU Franchise</p>
+            <p class="whyus-pillar-desc" data-i18n="why.p2"></p>
+          </div>
+          <div class="whyus-pillar">
+            <p class="whyus-pillar-name">Ariton Global</p>
+            <p class="whyus-pillar-desc" data-i18n="why.p3"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- APPROACH -->
+<section class="approach" id="approach">
+  <div class="approach-left reveal">
+    <p class="section-label" data-i18n="approach.label"></p>
+    <h2 class="section-h2" data-i18n="approach.h2"></h2>
+    <p class="section-body" data-i18n="approach.sub"></p>
+  </div>
+  <div class="approach-right reveal">
+    <div class="approach-item">
+      <span class="approach-num">01</span>
+      <div><p class="approach-title" data-i18n="approach.a1t"></p><p class="approach-desc" data-i18n="approach.a1d"></p></div>
+    </div>
+    <div class="approach-item">
+      <span class="approach-num">02</span>
+      <div><p class="approach-title" data-i18n="approach.a2t"></p><p class="approach-desc" data-i18n="approach.a2d"></p></div>
+    </div>
+    <div class="approach-item">
+      <span class="approach-num">03</span>
+      <div><p class="approach-title" data-i18n="approach.a3t"></p><p class="approach-desc" data-i18n="approach.a3d"></p></div>
+    </div>
+    <div class="approach-item">
+      <span class="approach-num">04</span>
+      <div><p class="approach-title" data-i18n="approach.a4t"></p><p class="approach-desc" data-i18n="approach.a4d"></p></div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="services-header">
+    <div class="reveal">
+      <p class="section-label" data-i18n="services.label"></p>
+      <h2 class="section-h2" data-i18n="services.h2"></h2>
+    </div>
+    <div class="reveal"><p class="section-body" data-i18n="services.sub"></p></div>
+  </div>
+  <div class="services-grid reveal">
+    <div class="service-card">
+      <div class="service-icon"><svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg></div>
+      <h3 class="service-title" data-i18n="services.s1t"></h3>
+      <p class="service-desc" data-i18n="services.s1d"></p>
+      <span class="service-tag" data-i18n="services.s1tag"></span>
+    </div>
+    <div class="service-card">
+      <div class="service-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
+      <h3 class="service-title" data-i18n="services.s2t"></h3>
+      <p class="service-desc" data-i18n="services.s2d"></p>
+      <span class="service-tag" data-i18n="services.s2tag"></span>
+    </div>
+    <div class="service-card">
+      <div class="service-icon"><svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+      <h3 class="service-title" data-i18n="services.s3t"></h3>
+      <p class="service-desc" data-i18n="services.s3d"></p>
+      <span class="service-tag" data-i18n="services.s3tag"></span>
+    </div>
+    <div class="service-card">
+      <div class="service-icon"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+      <h3 class="service-title" data-i18n="services.s4t"></h3>
+      <p class="service-desc" data-i18n="services.s4d"></p>
+      <span class="service-tag" data-i18n="services.s4tag"></span>
+    </div>
+    <div class="service-card">
+      <div class="service-icon"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div>
+      <h3 class="service-title" data-i18n="services.s5t"></h3>
+      <p class="service-desc" data-i18n="services.s5d"></p>
+      <span class="service-tag" data-i18n="services.s5tag"></span>
+    </div>
+    <div class="service-card">
+      <div class="service-icon"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+      <h3 class="service-title" data-i18n="services.s6t"></h3>
+      <p class="service-desc" data-i18n="services.s6d"></p>
+      <span class="service-tag" data-i18n="services.s6tag"></span>
+    </div>
+  </div>
+</section>
+
+<!-- THESIS STRIP -->
+<div class="thesis-strip reveal">
+  <div>
+    <p class="section-label" data-i18n="thesis.label"></p>
+    <h2 class="section-h2" data-i18n="thesis.h2"></h2>
+    <p class="section-body" style="color:rgba(250,250,248,0.5)" data-i18n="thesis.sub"></p>
+  </div>
+  <div class="thesis-right">
+    <div class="thesis-point"><div class="thesis-dot"></div><p class="thesis-text" data-i18n="thesis.p1"></p></div>
+    <div class="thesis-point"><div class="thesis-dot"></div><p class="thesis-text" data-i18n="thesis.p2"></p></div>
+    <div class="thesis-point"><div class="thesis-dot"></div><p class="thesis-text" data-i18n="thesis.p3"></p></div>
+  </div>
+</div>
+
+<!-- GEOGRAPHY -->
+<section class="geography" id="geography">
+  <div class="reveal">
+    <p class="section-label" data-i18n="geo.label"></p>
+    <h2 class="section-h2" data-i18n="geo.h2"></h2>
+  </div>
+  <div class="geo-grid reveal">
+    <div class="geo-card">
+      <p class="geo-role" data-i18n="geo.c1role"></p>
+      <h3 class="geo-country" data-i18n="geo.c1name"></h3>
+      <p class="geo-desc" data-i18n="geo.c1desc"></p>
+    </div>
+    <div class="geo-card">
+      <p class="geo-role" data-i18n="geo.c2role"></p>
+      <h3 class="geo-country" data-i18n="geo.c2name"></h3>
+      <p class="geo-desc" data-i18n="geo.c2desc"></p>
+    </div>
+    <div class="geo-card">
+      <p class="geo-role" data-i18n="geo.c3role"></p>
+      <h3 class="geo-country" data-i18n="geo.c3name"></h3>
+      <p class="geo-desc" data-i18n="geo.c3desc"></p>
+    </div>
+    <div class="geo-card">
+      <p class="geo-role" data-i18n="geo.c4role"></p>
+      <h3 class="geo-country" data-i18n="geo.c4name"></h3>
+      <p class="geo-desc" data-i18n="geo.c4desc"></p>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="contact">
+  <p class="section-label" data-i18n="cta.label"></p>
+  <h2 class="section-h2" data-i18n="cta.h2"></h2>
+  <p class="section-body" data-i18n="cta.sub"></p>
+  <a href="https://calendly.com/sofia-ceo-ariton-edu/sofia" target="_blank" class="btn-primary" style="font-size:13px; padding:16px 40px; letter-spacing:0.08em;" data-i18n="nav.cta"></a>
+  <p class="cta-note" data-i18n="cta.note"></p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <div class="footer-logo">Ariton<span>&nbsp;Global</span></div>
+    <p class="footer-tagline" data-i18n="footer.tagline"></p>
+  </div>
+  <div>
+    <p class="footer-col-title" data-i18n="nav.services"></p>
+    <ul class="footer-links">
+      <li><a href="#services" data-i18n="services.s1t"></a></li>
+      <li><a href="#services" data-i18n="services.s2t"></a></li>
+      <li><a href="#services" data-i18n="services.s3t"></a></li>
+      <li><a href="#services" data-i18n="services.s4t"></a></li>
+      <li><a href="#services" data-i18n="services.s5t"></a></li>
+    </ul>
+  </div>
+  <div>
+    <p class="footer-col-title" data-i18n="footer.company"></p>
+    <ul class="footer-links">
+      <li><a href="#approach" data-i18n="nav.approach"></a></li>
+      <li><a href="#geography" data-i18n="nav.markets"></a></li>
+      <li><a href="https://calendly.com/sofia-ceo-ariton-edu/sofia" target="_blank" data-i18n="nav.cta"></a></li>
+    </ul>
+    <p class="footer-col-title" style="margin-top:24px" data-i18n="footer.offices"></p>
+    <ul class="footer-links">
+      <li><a href="#" data-i18n="footer.seoul"></a></li>
+      <li><a href="#">Singapore</a></li>
+    </ul>
+  </div>
+</footer>
+<div class="footer-bottom">
+  <span class="footer-copy" data-i18n="footer.copy"></span>
+  <span class="footer-locations">Seoul &nbsp;·&nbsp; Singapore</span>
+</div>
+
+<script>
+const i18n = {
+  en: {
+    "nav.about": "About",
+    "nav.services": "Services",
+    "nav.approach": "Approach",
+    "nav.markets": "Markets",
+    "nav.cta": "Book a Consultation",
+    "hero.eyebrow": "Seoul · Singapore · Global",
+    "hero.h1": "Your <em>strategic</em><br>entry into Asia's<br>most demanding<br>markets.",
+    "hero.sub": "Ariton Global is a B2B market entry consultancy bridging Western ambition with Korean and broader Asian opportunity — from regulatory navigation to investment facilitation.",
+    "hero.ghost": "Our Services",
+    "hero.statLabel": "Why Korea. Why Now.",
+    "hero.s1t": "Global Tech Testbed",
+    "hero.s1d": "If your product succeeds in Korea's fast-paced market, it's ready for the world.",
+    "hero.s2t": "Asia Corridor Reach",
+    "hero.s2d": "Korea as the entry point; Vietnam, Indonesia, and Japan as the rollout.",
+    "hero.s3t": "Singapore-Anchored",
+    "hero.s3d": "A registered Singapore entity gives you the regional credibility to open the right doors.",
+    "why.label": "Why Us",
+    "why.h2": "Operators first.<br><em>Advisors second.</em>",
+    "why.sub": "Ariton Global is led by someone who built a company inside the Korean market — not one who studied it from the outside. That distinction matters when navigating the relationships, regulations, and cultural nuances that determine whether a market entry succeeds or stalls.",
+    "why.founderTitle": "Founder & CEO, Ariton Global",
+    "why.bio1": "Sofia founded Ariton from the ground up in Seoul, building a multi-entity consulting and education group before expanding its mandate into cross-border market strategy. She holds a degree in Philosophy, Politics and Economics from the University of Oxford — a foundation she applies to the structural analysis, negotiation, and institutional navigation that market entry demands.",
+    "why.bio2": "Her trajectory spans Seoul operations, Singapore entity development, and an active pipeline of cross-border engagements across the Asia corridor. She brings to every client the experience of having operated — not just advised — within one of the world's most complex commercial environments.",
+    "why.tag1": "Oxford PPE",
+    "why.tag2": "Seoul-based Operator",
+    "why.tag3": "Singapore Entity",
+    "why.tag4": "Cross-border Strategy",
+    "why.coLabel": "The Ariton Group",
+    "why.coTitle": "An education firm that became a market infrastructure.",
+    "why.coBio1": "Ariton began as a premium consulting and education company in Korea — helping students and families navigate the most competitive academic pathways in the world. That business required precisely what market entry demands: deep regulatory knowledge, trusted local networks, and the ability to translate complex systems for clients who are new to them.",
+    "why.coBio2": "The franchise model that followed — Ariton EDU — proved our ability to build scalable, replicable structures within the Korean commercial environment. Ariton Global is the outward extension of that operational base.",
+    "why.p1": "Premium B2C advisory — the original operating entity and proof of concept for Korean market depth.",
+    "why.p2": "A franchised education model — demonstrating scalable structure-building within Korean regulatory frameworks.",
+    "why.p3": "The B2B market entry and cross-border investment arm. Seoul-headquartered. Singapore-anchored.",
+    "approach.label": "How We Work",
+    "approach.h2": "Precision over<br><em>breadth.</em>",
+    "approach.sub": "We do not offer generic consulting. Every engagement is scoped to deliver a specific, measurable outcome — whether that's a live regulatory filing, a signed distributor agreement, or a closed cross-border investment.",
+    "approach.a1t": "Landscape & Entry Diagnostic",
+    "approach.a1d": "A structured audit of your readiness, regulatory exposure, and competitive position in the target market before a single dollar is committed.",
+    "approach.a2t": "Network Activation",
+    "approach.a2d": "Access to a curated network of Korean regulators, distributors, institutional investors, and government contract channels unavailable through standard BD.",
+    "approach.a3t": "Execution & Anchoring",
+    "approach.a3d": "Hands-on execution support — legal incorporation, compliance filing, partner negotiation — with a Seoul-based team that operates as your local anchor.",
+    "approach.a4t": "Regional Rollout",
+    "approach.a4d": "Once Korea is proven, we facilitate expansion into Southeast Asia and Japan using your Korean market record as the proof of concept.",
+    "services.label": "What We Offer",
+    "services.h2": "Four pillars.<br><em>One corridor.</em>",
+    "services.sub": "We serve foreign companies entering Korea, Korean firms going global, and cross-border investors seeking validated deal flow across the Asia corridor.",
+    "services.s1t": "Market Entry Concierge",
+    "services.s1d": "End-to-end support for foreign brands navigating Korean incorporation, regulatory compliance, and localization strategy.",
+    "services.s1tag": "Inbound",
+    "services.s2t": "Inbound Opportunity Hub",
+    "services.s2d": "Identifying government contracts, retail partnerships, and tech collaborations for international firms with zero Korean network.",
+    "services.s2tag": "Business Development",
+    "services.s3t": "Cross-Border Investment",
+    "services.s3d": "Connecting foreign capital with emerging Korean ventures, and Korean tech firms with the global partners they need to scale.",
+    "services.s3tag": "Investor Relations",
+    "services.s4t": "Regional Rollout",
+    "services.s4d": "Using a proven Korean market record to facilitate expansion into Vietnam, Indonesia, and Japan with institutional credibility.",
+    "services.s4tag": "Southeast Asia",
+    "services.s5t": "Sector Intelligence",
+    "services.s5d": "Deep-dive research and advisory in high-growth tech, fintech, and specialized manufacturing where technical and market expertise intersect.",
+    "services.s5tag": "Research",
+    "services.s6t": "Outbound Advisory",
+    "services.s6d": "For Korean companies ready to internationalize: strategy, partner identification, and Singapore-anchored holding structures for global growth.",
+    "services.s6tag": "Outbound",
+    "thesis.label": "The Korea Thesis",
+    "thesis.h2": "Korea doesn't just<br>open doors.<br><em>It validates you.</em>",
+    "thesis.sub": "The Korean consumer and industrial market is among the most demanding in the world. Success here is a proof of concept that Southeast Asia and Japan will recognize.",
+    "thesis.p1": "<strong>Regulatory density as a moat.</strong> Navigating Korean compliance is notoriously difficult for foreign firms. Those who succeed gain a durable competitive advantage others cannot easily replicate.",
+    "thesis.p2": "<strong>Network effects compound.</strong> Korean institutional relationships — government, chaebol, VC — do not transfer to generic consultancies. They accrue to trusted, embedded partners.",
+    "thesis.p3": "<strong>Singapore as the capital layer.</strong> Our Singapore entity positions clients within the regional investment and holding structure that cross-border LPs and family offices require.",
+    "geo.label": "Our Markets",
+    "geo.h2": "A deliberate<br><em>corridor.</em>",
+    "geo.c1role": "Headquarters & Primary Market",
+    "geo.c1name": "Korea",
+    "geo.c1desc": "Seoul-based operations. Deep regulatory, distributor, and institutional network. The testbed where market entry begins.",
+    "geo.c2role": "Regional Hub",
+    "geo.c2name": "Singapore",
+    "geo.c2desc": "Registered entity for holding structures, investor relations, and access to Southeast Asia's financial and commercial ecosystem.",
+    "geo.c3role": "Expansion Markets",
+    "geo.c3name": "SEA",
+    "geo.c3desc": "Vietnam, Indonesia, and broader ASEAN markets as the proven rollout destination once Korean market traction is established.",
+    "geo.c4role": "Strategic Focus",
+    "geo.c4name": "Japan",
+    "geo.c4desc": "Adjacent expansion market for clients in tech, fintech, and manufacturing with cross-cultural enterprise sales requirements.",
+    "cta.label": "Get Started",
+    "cta.h2": "Ready to enter<br>the <em>Asian market?</em>",
+    "cta.sub": "Tell us about your company and target market. We will follow up within 48 hours to schedule a strategic consultation.",
+    "cta.note": "Or email us directly at <span style=\"color:var(--gold)\">sofia.ceo@ariton-global.com</span>",
+    "footer.tagline": "B2B market entry and cross-border investment consultancy. Seoul-headquartered. Singapore-anchored.",
+    "footer.company": "Company",
+    "footer.offices": "Offices",
+    "footer.seoul": "Seoul, Republic of Korea",
+    "footer.copy": "© 2025 Ariton Global. All rights reserved."
+  },
+  kr: {
+    "nav.about": "소개",
+    "nav.services": "서비스",
+    "nav.approach": "접근 방식",
+    "nav.markets": "시장",
+    "nav.cta": "상담 예약",
+    "hero.eyebrow": "서울 · 싱가포르 · 글로벌",
+    "hero.h1": "아시아 시장 진출을 위한<br><em>전략적 파트너.</em>",
+    "hero.sub": "Ariton Global은 글로벌 기업과 한국 및 아시아 시장을 연결하는 B2B 시장 진출 컨설팅 회사입니다. 규제 대응부터 투자 유치까지 전방위적으로 지원합니다.",
+    "hero.ghost": "서비스 보기",
+    "hero.statLabel": "왜 한국인가. 왜 지금인가.",
+    "hero.s1t": "글로벌 테크 테스트베드",
+    "hero.s1d": "한국의 까다로운 시장에서 성공한 제품은 세계 어디서든 통합니다.",
+    "hero.s2t": "아시아 코리더 접근성",
+    "hero.s2d": "한국을 시작점으로, 베트남·인도네시아·일본으로 순차 확장.",
+    "hero.s3t": "싱가포르 법인 보유",
+    "hero.s3d": "등록된 싱가포르 법인을 통해 지역 투자자 및 파트너 네트워크에 접근 가능합니다.",
+    "why.label": "왜 Ariton인가",
+    "why.h2": "실무 운영자가 먼저,<br><em>자문은 그 다음.</em>",
+    "why.sub": "Ariton Global은 한국 시장을 외부에서 연구한 것이 아니라 직접 운영해온 창업자가 이끕니다. 시장 진출의 성패를 가르는 관계, 규제, 문화적 뉘앙스를 탐색할 때 이 차이는 결정적입니다.",
+    "why.founderTitle": "창업자 & CEO, Ariton Global",
+    "why.bio1": "Sofia Chung은 서울에서 Ariton을 직접 설립하여 컨설팅·교육 복합 법인으로 성장시킨 후, 크로스보더 시장 전략으로 사업 영역을 확장했습니다. 영국 옥스퍼드 대학교에서 철학·정치학·경제학(PPE) 학위를 취득하였으며, 이 학문적 기반을 시장 진출에 필요한 구조 분석, 협상, 제도적 내비게이션에 적용합니다.",
+    "why.bio2": "서울 법인 운영, 싱가포르 법인 구축, 아시아 코리더 전반의 크로스보더 프로젝트 파이프라인을 동시에 이끌고 있습니다. 단순 자문이 아닌 실제 운영 경험을 모든 클라이언트에게 제공합니다.",
+    "why.tag1": "옥스퍼드 PPE",
+    "why.tag2": "서울 기반 운영자",
+    "why.tag3": "싱가포르 법인",
+    "why.tag4": "크로스보더 전략",
+    "why.coLabel": "Ariton 그룹",
+    "why.coTitle": "교육 기업에서 시장 인프라로.",
+    "why.coBio1": "Ariton은 한국에서 프리미엄 컨설팅·교육 회사로 출발했습니다. 세계에서 가장 경쟁이 치열한 학업 경로를 탐색하는 학생과 가족을 지원하며 쌓은 신뢰가 사업의 근간입니다. 그 과정에서 시장 진출에 필수적인 역량, 즉 깊은 규제 이해, 검증된 로컬 네트워크, 복잡한 시스템을 클라이언트가 이해할 수 있도록 번역하는 능력을 체득했습니다.",
+    "why.coBio2": "이어진 Ariton EDU 프랜차이즈 모델은 한국 상업 환경 내에서 확장 가능한 구조를 구축하는 역량을 입증했습니다. Ariton Global은 그 운영 기반의 외향적 확장입니다.",
+    "why.p1": "프리미엄 B2C 자문 — 한국 시장 깊이를 검증한 최초 운영 법인.",
+    "why.p2": "프랜차이즈 교육 모델 — 한국 규제 환경 내 확장 가능한 구조 구축 역량 입증.",
+    "why.p3": "B2B 시장 진출 및 크로스보더 투자 부문. 서울 본사. 싱가포르 거점.",
+    "approach.label": "운영 방식",
+    "approach.h2": "넓이보다<br><em>정밀함.</em>",
+    "approach.sub": "일반적인 컨설팅을 제공하지 않습니다. 모든 프로젝트는 규제 신청 완료, 유통 계약 체결, 크로스보더 투자 클로징 등 구체적이고 측정 가능한 성과를 목표로 설계됩니다.",
+    "approach.a1t": "시장 환경 및 진입 진단",
+    "approach.a1d": "단 한 푼도 집행하기 전에, 목표 시장에서의 준비 수준·규제 노출도·경쟁 포지션을 구조적으로 감사합니다.",
+    "approach.a2t": "네트워크 가동",
+    "approach.a2d": "일반 BD 채널로는 접근 불가능한 한국 규제 기관, 유통사, 기관 투자자, 정부 계약 채널 네트워크를 제공합니다.",
+    "approach.a3t": "실행 및 앵커링",
+    "approach.a3d": "법인 설립, 컴플라이언스 신청, 파트너 협상 등 실무 실행을 서울 기반 팀이 로컬 앵커로서 직접 지원합니다.",
+    "approach.a4t": "지역 확장",
+    "approach.a4d": "한국 시장이 검증되면, 그 실적을 레버리지 삼아 동남아·일본으로의 확장을 지원합니다.",
+    "services.label": "제공 서비스",
+    "services.h2": "네 개의 기둥.<br><em>하나의 코리더.</em>",
+    "services.sub": "한국 진출을 원하는 해외 기업, 글로벌화를 추진하는 한국 기업, 검증된 딜 플로우를 찾는 크로스보더 투자자 모두를 지원합니다.",
+    "services.s1t": "시장 진입 컨시어지",
+    "services.s1d": "한국 법인 설립, 규제 준수, 현지화 전략까지 해외 브랜드를 위한 엔드투엔드 지원.",
+    "services.s1tag": "인바운드",
+    "services.s2t": "인바운드 기회 허브",
+    "services.s2d": "한국 네트워크가 전무한 국제 기업을 위해 정부 계약, 유통 파트너십, 기술 협업 기회를 발굴합니다.",
+    "services.s2tag": "비즈니스 개발",
+    "services.s3t": "크로스보더 투자",
+    "services.s3d": "해외 자본과 한국 스타트업을 연결하고, 한국 테크 기업의 글로벌 파트너 발굴을 지원합니다.",
+    "services.s3tag": "투자자 관계",
+    "services.s4t": "지역 확장",
+    "services.s4d": "한국 시장 실적을 기반으로 베트남, 인도네시아, 일본 진출을 기관 신뢰도를 갖추어 지원합니다.",
+    "services.s4tag": "동남아시아",
+    "services.s5t": "섹터 인텔리전스",
+    "services.s5d": "고성장 테크, 핀테크, 특수 제조업 분야의 심층 리서치 및 자문.",
+    "services.s5tag": "리서치",
+    "services.s6t": "아웃바운드 자문",
+    "services.s6d": "국제화를 준비하는 한국 기업을 위한 전략, 파트너 발굴, 싱가포르 거점 지주 구조 설계.",
+    "services.s6tag": "아웃바운드",
+    "thesis.label": "한국 테제",
+    "thesis.h2": "한국은 단순히<br>문을 여는 것이 아닙니다.<br><em>검증해 줍니다.</em>",
+    "thesis.sub": "한국 소비자·산업 시장은 세계에서 가장 까다로운 시장 중 하나입니다. 여기서의 성공은 동남아와 일본이 인정하는 개념 증명(PoC)입니다.",
+    "thesis.p1": "<strong>규제 밀도가 해자(moat).</strong> 한국 컴플라이언스 탐색은 외국 기업에 악명 높을 만큼 어렵습니다. 성공한 기업은 쉽게 복제할 수 없는 지속적 경쟁 우위를 확보합니다.",
+    "thesis.p2": "<strong>네트워크 효과는 복리로 성장합니다.</strong> 정부·대기업·VC와의 한국 기관 관계는 일반 컨설턴시에 이전되지 않습니다. 신뢰받는 내부 파트너에게만 축적됩니다.",
+    "thesis.p3": "<strong>싱가포르는 자본 레이어입니다.</strong> 싱가포르 법인을 통해 크로스보더 LP와 패밀리 오피스가 요구하는 지역 투자·지주 구조 안에 클라이언트를 포지셔닝합니다.",
+    "geo.label": "진출 시장",
+    "geo.h2": "의도적으로 설계된<br><em>코리더.</em>",
+    "geo.c1role": "본사 및 주요 시장",
+    "geo.c1name": "한국",
+    "geo.c1desc": "서울 기반 운영. 규제·유통·기관 네트워크 보유. 시장 진출이 시작되는 테스트베드.",
+    "geo.c2role": "지역 허브",
+    "geo.c2name": "싱가포르",
+    "geo.c2desc": "지주 구조, 투자자 관계, 동남아 금융·상업 생태계 접근을 위한 등록 법인.",
+    "geo.c3role": "확장 시장",
+    "geo.c3name": "동남아",
+    "geo.c3desc": "한국 시장 트랙션이 입증된 후, 검증된 확장 목적지로서의 베트남·인도네시아·ASEAN 시장.",
+    "geo.c4role": "전략적 포커스",
+    "geo.c4name": "일본",
+    "geo.c4desc": "테크·핀테크·제조업 분야 클라이언트의 크로스컬처 엔터프라이즈 세일즈 요구에 대응하는 인접 확장 시장.",
+    "cta.label": "시작하기",
+    "cta.h2": "아시아 시장 진출,<br><em>준비되셨나요?</em>",
+    "cta.sub": "귀사와 목표 시장에 대해 알려주세요. 48시간 이내에 전략 상담 일정을 잡아 드리겠습니다.",
+    "cta.note": "또는 이메일로 문의하세요: <span style=\"color:var(--gold)\">sofia.ceo@ariton-global.com</span>",
+    "footer.tagline": "B2B 시장 진출 및 크로스보더 투자 컨설팅. 서울 본사. 싱가포르 거점.",
+    "footer.company": "회사",
+    "footer.offices": "오피스",
+    "footer.seoul": "대한민국 서울",
+    "footer.copy": "© 2025 Ariton Global. All rights reserved."
+  }
+};
+
+let currentLang = 'en';
+
+function setLang(lang) {
+  currentLang = lang;
+  document.documentElement.lang = lang === 'kr' ? 'ko' : 'en';
+  document.body.classList.toggle('lang-kr', lang === 'kr');
+  document.getElementById('btnEn').classList.toggle('active', lang === 'en');
+  document.getElementById('btnKr').classList.toggle('active', lang === 'kr');
+  const dict = i18n[lang];
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    if (dict[key] !== undefined) el.innerHTML = dict[key];
+  });
+}
+
+// Init
+setLang('en');
+
+// Scroll reveal
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }
+  });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
